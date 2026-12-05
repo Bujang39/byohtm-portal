@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg-base: #070b14;
-      --glass: rgba(15, 23, 42, 0.82);
+      --glass: rgba(15, 23, 42, 0.84);
       --card: rgba(22, 33, 56, 0.88);
       --card-hover: rgba(30, 45, 76, 0.96);
       --text: #f8fafc;
@@ -48,7 +48,7 @@
       max-width: 1260px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 300px 1fr;
+      grid-template-columns: 320px 1fr;
       gap: 1.5rem;
       align-items: start;
     }
@@ -61,14 +61,18 @@
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 1.6rem 1.35rem;
+      padding: 1.5rem 1.3rem;
+    }
+
+    .profile-top {
       text-align: center;
+      margin-bottom: 1.1rem;
     }
 
     .avatar-wrap {
-      width: 104px;
-      height: 104px;
-      margin: 0 auto 1rem;
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 0.9rem;
       border-radius: 50%;
       padding: 3px;
       background: linear-gradient(135deg, var(--accent), var(--green));
@@ -84,75 +88,114 @@
       align-items: center;
       justify-content: center;
       font-weight: 800;
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--accent);
     }
 
     .brand-pill {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--accent);
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 0.22rem 0.75rem;
+      padding: 0.2rem 0.7rem;
       border-radius: 999px;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.45rem;
     }
 
     .sidebar h1 {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 0.35rem;
+      margin-bottom: 0.3rem;
     }
 
     .sidebar .bio {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
-      margin-bottom: 1.2rem;
+    }
+
+    .profile-details {
+      background: rgba(9, 14, 26, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.9rem;
+      margin-bottom: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .detail-item {
+      font-size: 0.82rem;
+    }
+
+    .detail-label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 0.1rem;
+    }
+
+    .detail-value {
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .detail-value a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .detail-value a:hover {
+      color: var(--accent);
+      text-decoration: underline;
     }
 
     .stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 0.6rem;
-      margin-bottom: 1.25rem;
+      margin-bottom: 1.15rem;
+      text-align: center;
     }
 
     .stat-box {
       background: rgba(11, 18, 34, 0.75);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 0.6rem 0.5rem;
+      padding: 0.55rem 0.45rem;
     }
 
     .stat-box strong {
       display: block;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--text);
     }
 
     .stat-box span {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--muted);
     }
 
     .side-nav {
       display: flex;
       flex-direction: column;
-      gap: 0.5rem;
-      margin-bottom: 1.25rem;
-      text-align: left;
+      gap: 0.45rem;
+      margin-bottom: 1.15rem;
     }
 
     .side-nav a {
       text-decoration: none;
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 0.6rem 0.85rem;
+      padding: 0.55rem 0.8rem;
       border-radius: 10px;
       background: rgba(11, 18, 34, 0.65);
       border: 1px solid var(--border);
@@ -165,20 +208,20 @@
     }
 
     .social-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
     }
 
     .social-links a {
       text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 600;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
       color: #06253a;
       background: var(--accent);
-      padding: 0.45rem 0.8rem;
-      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      border-radius: 9px;
       transition: 0.18s ease;
     }
 
@@ -473,26 +516,59 @@
   <div class="layout">
     <!-- SIDEBAR PROFIL -->
     <aside class="sidebar">
-      <div class="avatar-wrap">
-        <!-- Ganti 'profil.jpg' dengan nama file foto profil yang diunggah ke GitHub -->
-        <img class="avatar" src="profil.jpg" alt="Profil BYOH TM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-        <div class="avatar" style="display:none;">BYOH</div>
+      <div class="profile-top">
+        <div class="avatar-wrap">
+          <!-- Ganti 'profil.jpg' dengan nama file foto profil yang diunggah ke GitHub -->
+          <img class="avatar" src="profil.jpg" alt="Profil BYOH TM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+          <div class="avatar" style="display:none;">BYOH</div>
+        </div>
+
+        <span class="brand-pill">BYOH TM</span>
+        <!-- EDIT NAMA BRAND / JUDUL UTAMA -->
+        <h1>BYOH TM</h1>
+
+        <!-- EDIT DESKRIPSI SINGKAT -->
+        <p class="bio">
+          Kreativitas, Teknologi &amp; Kemandirian Digital. Pengembangan aplikasi web, sistem administrasi, dan solusi usaha modern.
+        </p>
       </div>
 
-      <span class="brand-pill">OFFICIAL PORTAL</span>
-      <h1>BYOH TM</h1>
-      <p class="bio">
-        Kreativitas, Teknologi &amp; Inovasi Digital. Pengembangan aplikasi web, sistem administrasi, dan solusi usaha modern.
-      </p>
+      <!-- EDIT DATA PROFIL BYOH TM DI SINI -->
+      <div class="profile-details">
+        <div class="detail-item">
+          <span class="detail-label">Nama Lengkap</span>
+          <span class="detail-value">Yohanes, S.Tr.Kes</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Alamat</span>
+          <span class="detail-value">Kec. Binjai Hulu, Kab. Sintang, Kalimantan Barat</span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">Email</span>
+          <span class="detail-value">
+            <a href="mailto:bujangyoha@gmail.com">bujangyoha@gmail.com</a>
+          </span>
+        </div>
+
+        <div class="detail-item">
+          <span class="detail-label">No. Kontak / WA</span>
+          <span class="detail-value">
+            <!-- Ganti nomor WA di bawah ini -->
+            <a href="https://wa.me/6280000000000" target="_blank" rel="noopener">+62 800-0000-0000</a>
+          </span>
+        </div>
+      </div>
 
       <div class="stats">
         <div class="stat-box">
-          <strong>14+</strong>
+          <strong>14</strong>
           <span>Aplikasi Aktif</span>
         </div>
         <div class="stat-box">
           <strong>2026</strong>
-          <span>BYOH TM Studio</span>
+          <span>BYOH TM</span>
         </div>
       </div>
 
@@ -503,8 +579,8 @@
 
       <div class="social-links">
         <a href="https://byohtm.net">byohtm.net</a>
-        <!-- Ganti nomor WA atau link medsos sesuai kebutuhan -->
-        <a href="https://wa.me/6280000000000" target="_blank" rel="noopener">WhatsApp</a>
+        <!-- Ganti nomor WA di bawah ini juga agar tombol cepat sinkron -->
+        <a href="https://wa.me/6280000000000" target="_blank" rel="noopener">Chat WA</a>
       </div>
     </aside>
 
@@ -669,7 +745,6 @@
         </div>
 
         <div class="gallery-grid">
-          <!-- Foto Aktivitas 1 -->
           <div class="photo-card" onclick="openLightbox('aktivitas1.jpg', 'Pengembangan Sistem Digital & Web App')">
             <img class="photo-thumb" src="aktivitas1.jpg" alt="Aktivitas 1" />
             <div class="photo-caption">
@@ -679,7 +754,6 @@
             </div>
           </div>
 
-          <!-- Foto Aktivitas 2 -->
           <div class="photo-card" onclick="openLightbox('aktivitas2.jpg', 'Implementasi & Pendampingan Pengguna')">
             <img class="photo-thumb" src="aktivitas2.jpg" alt="Aktivitas 2" />
             <div class="photo-caption">
@@ -689,7 +763,6 @@
             </div>
           </div>
 
-          <!-- Foto Aktivitas 3 -->
           <div class="photo-card" onclick="openLightbox('aktivitas3.jpg', 'Kreativitas Media & Konten BYOH TM')">
             <img class="photo-thumb" src="aktivitas3.jpg" alt="Aktivitas 3" />
             <div class="photo-caption">
