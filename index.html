@@ -1,74 +1,270 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BYOH TM — Digital Solutions & App Portal</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BYOH TM — Portal Aplikasi &amp; Solusi Digital</title>
   <style>
     :root {
-      --bg: #0f172a;
+      --bg: #0b1120;
+      --surface: #111827;
       --card: #1e293b;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-hover: #0284c7;
+      --accent-2: #22c55e;
+      --border: rgba(148, 163, 184, 0.16);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { text-align: center; margin-bottom: 3rem; }
-    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; }
-    h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
-    header p { color: var(--muted); max-width: 550px; margin: 0 auto; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
-    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
-    .card h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
-    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; }
-    .btn { display: inline-block; text-align: center; background: var(--accent); color: #0f172a; font-weight: 700; text-decoration: none; padding: 0.65rem 1rem; border-radius: 8px; transition: background 0.2s; }
-    .btn:hover { background: var(--accent-hover); color: #fff; }
-    footer { text-align: center; margin-top: 4rem; color: var(--muted); font-size: 0.85rem; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 2.5rem 1.25rem;
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 0.3rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.9rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.65rem;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 1.5rem;
+      font-size: 1rem;
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+
+    .btn-outline {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.7);
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #e2e8f0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      background: rgba(34, 197, 94, 0.12);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .btn {
+      display: block;
+      text-align: center;
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.68rem 1rem;
+      border-radius: 10px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn:hover {
+      background: #0284c7;
+      color: #ffffff;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 3.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <span class="badge">OFFICIAL PORTAL</span>
+    <header class="hero">
+      <span class="badge">BYOH TM OFFICIAL PORTAL</span>
       <h1>BYOH TM</h1>
-      <p>Katalog aplikasi digital, sistem administrasi otomatis, dan solusi produktivitas modern.</p>
+      <p class="subtitle">
+        Pusat akses aplikasi digital, sistem administrasi terintegrasi, dan solusi kerja cepat berbasis web.
+        Pilih aplikasi di bawah ini untuk membuka layanan secara langsung.
+      </p>
+      <div class="top-actions">
+        <a href="#aplikasi" class="btn-outline">Daftar Aplikasi</a>
+        <a href="https://byohtm.net" class="btn-outline">byohtm.net</a>
+      </div>
     </header>
 
-    <main class="grid">
-      <!-- Kartu Aplikasi 1 -->
-      <div class="card">
-        <div>
-          <h2>Sistem Absensi Digital</h2>
-          <p>Aplikasi absensi berbasis GPS, swafoto, dan manajemen jadwal shift otomatis.</p>
+    <main id="aplikasi">
+      <h2 class="section-title">Menu Aplikasi Tersedia</h2>
+      <div class="grid">
+        <!-- Aplikasi 1 -->
+        <div class="card">
+          <div>
+            <span class="tag">Kehadiran</span>
+            <h2>Absensi Digital</h2>
+            <p>Pencatatan kehadiran berbasis GPS, swafoto, logika shift, dan rekap otomatis.</p>
+          </div>
+          <a href="https://script.google.com/macros/s/LINK_APLIKASI_ABSENSI/exec" target="_blank" rel="noopener" class="btn">
+            Buka Aplikasi →
+          </a>
         </div>
-        <a href="https://script.google.com/macros/s/GANTI_LINK_APPS_SCRIPT_1/exec" target="_blank" class="btn">Buka Aplikasi →</a>
-      </div>
 
-      <!-- Kartu Aplikasi 2 -->
-      <div class="card">
-        <div>
-          <h2>E-Kinerja & SIPORJA</h2>
-          <p>Monitoring kinerja harian pegawai dan rekapitulasi laporan otomatis.</p>
+        <!-- Aplikasi 2 -->
+        <div class="card">
+          <div>
+            <span class="tag">Kinerja</span>
+            <h2>SIPORJA &amp; E-Kinerja</h2>
+            <p>Pemantauan aktivitas harian pegawai dan penyusunan laporan kinerja terstruktur.</p>
+          </div>
+          <a href="https://script.google.com/macros/s/LINK_APLIKASI_SIPORJA/exec" target="_blank" rel="noopener" class="btn">
+            Buka Aplikasi →
+          </a>
         </div>
-        <a href="https://script.google.com/macros/s/GANTI_LINK_APPS_SCRIPT_2/exec" target="_blank" class="btn">Buka Aplikasi →</a>
-      </div>
 
-      <!-- Kartu Aplikasi 3 -->
-      <div class="card">
-        <div>
-          <h2>Administrasi Keuangan & SPJ</h2>
-          <p>Otomatisasi dokumen SPT/SPD, BKU, dan cetak laporan siap arsip.</p>
+        <!-- Aplikasi 3 -->
+        <div class="card">
+          <div>
+            <span class="tag">Keuangan</span>
+            <h2>Administrasi Keuangan</h2>
+            <p>Pengelolaan dokumen perjalanan dinas, BKU, dan rekap laporan siap cetak.</p>
+          </div>
+          <a href="https://script.google.com/macros/s/LINK_APLIKASI_KEUANGAN/exec" target="_blank" rel="noopener" class="btn">
+            Buka Aplikasi →
+          </a>
         </div>
-        <a href="https://script.google.com/macros/s/GANTI_LINK_APPS_SCRIPT_3/exec" target="_blank" class="btn">Buka Aplikasi →</a>
+
+        <!-- Aplikasi 4 -->
+        <div class="card">
+          <div>
+            <span class="tag">Kepegawaian</span>
+            <h2>Portal SIMPEG</h2>
+            <p>Informasi profil pegawai, jadwal pelayanan, dan pengelolaan data kepegawaian.</p>
+          </div>
+          <a href="https://script.google.com/macros/s/LINK_APLIKASI_SIMPEG/exec" target="_blank" rel="noopener" class="btn">
+            Buka Aplikasi →
+          </a>
+        </div>
+
+        <!-- Aplikasi 5 -->
+        <div class="card">
+          <div>
+            <span class="tag">Layanan</span>
+            <h2>Sertifikat &amp; Informasi Layanan</h2>
+            <p>Pembuatan dokumen otomatis dan tampilan informasi layanan publik yang informatif.</p>
+          </div>
+          <a href="https://script.google.com/macros/s/LINK_APLIKASI_LAYANAN/exec" target="_blank" rel="noopener" class="btn">
+            Buka Aplikasi →
+          </a>
+        </div>
+
+        <!-- Aplikasi 6 -->
+        <div class="card">
+          <div>
+            <span class="tag">Lainnya</span>
+            <h2>Aplikasi Tambahan BYOH TM</h2>
+            <p>Pintasan cepat untuk modul atau aplikasi khusus yang dikembangkan BYOH TM.</p>
+          </div>
+          <a href="https://script.google.com/macros/s/AKfycbxFNtD3c8XTN5w7crO0XANQjArm3BkIPavDsgvqt7M-VueYm-gcaj7KqYxdDCHKHqhpvA/exec" target="_blank" rel="noopener" class="btn">
+            Buka Aplikasi →
+          </a>
+        </div>
       </div>
     </main>
 
     <footer>
-      &copy; 2026 BYOH TM. All rights reserved.
+      <p>&copy; 2026 BYOH TM. Kreativitas, Teknologi &amp; Kemandirian Digital.</p>
     </footer>
   </div>
 </body>
