@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BYOH TM — Digital Solutions & App Portal</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 2rem 1rem; }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 3rem; }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 0.3rem 0.9rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.75rem; }
+    h1 { font-size: 2.2rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    header p { color: var(--muted); max-width: 550px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-4px); border-color: var(--accent); }
+    .card h2 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+    .card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 1.5rem; }
+    .btn { display: inline-block; text-align: center; background: var(--accent); color: #0f172a; font-weight: 700; text-decoration: none; padding: 0.65rem 1rem; border-radius: 8px; transition: background 0.2s; }
+    .btn:hover { background: var(--accent-hover); color: #fff; }
+    footer { text-align: center; margin-top: 4rem; color: var(--muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">OFFICIAL PORTAL</span>
+      <h1>BYOH TM</h1>
+      <p>Katalog aplikasi digital, sistem administrasi otomatis, dan solusi produktivitas modern.</p>
+    </header>
+
+    <main class="grid">
+      <!-- Kartu Aplikasi 1 -->
+      <div class="card">
+        <div>
+          <h2>Sistem Absensi Digital</h2>
+          <p>Aplikasi absensi berbasis GPS, swafoto, dan manajemen jadwal shift otomatis.</p>
+        </div>
+        <a href="https://script.google.com/macros/s/GANTI_LINK_APPS_SCRIPT_1/exec" target="_blank" class="btn">Buka Aplikasi →</a>
+      </div>
+
+      <!-- Kartu Aplikasi 2 -->
+      <div class="card">
+        <div>
+          <h2>E-Kinerja & SIPORJA</h2>
+          <p>Monitoring kinerja harian pegawai dan rekapitulasi laporan otomatis.</p>
+        </div>
+        <a href="https://script.google.com/macros/s/GANTI_LINK_APPS_SCRIPT_2/exec" target="_blank" class="btn">Buka Aplikasi →</a>
+      </div>
+
+      <!-- Kartu Aplikasi 3 -->
+      <div class="card">
+        <div>
+          <h2>Administrasi Keuangan & SPJ</h2>
+          <p>Otomatisasi dokumen SPT/SPD, BKU, dan cetak laporan siap arsip.</p>
+        </div>
+        <a href="https://script.google.com/macros/s/GANTI_LINK_APPS_SCRIPT_3/exec" target="_blank" class="btn">Buka Aplikasi →</a>
+      </div>
+    </main>
+
+    <footer>
+      &copy; 2026 BYOH TM. All rights reserved.
+    </footer>
+  </div>
+</body>
+</html>
