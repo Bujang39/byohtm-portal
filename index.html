@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BYOH TM — Portal Aplikasi &amp; Solusi Digital</title>
+  <title>BYOH TM — Portal Aplikasi, Profil &amp; Aktivitas</title>
   <style>
     :root {
-      --bg: #090e1a;
-      --card: #131c31;
-      --card-hover: #192540;
+      --bg-base: #070b14;
+      --glass: rgba(15, 23, 42, 0.82);
+      --card: rgba(22, 33, 56, 0.88);
+      --card-hover: rgba(30, 45, 76, 0.96);
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-dark: #0284c7;
       --green: #22c55e;
-      --border: rgba(148, 163, 184, 0.16);
+      --border: rgba(148, 163, 184, 0.18);
     }
 
     * {
@@ -24,76 +25,219 @@
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      background: radial-gradient(circle at top, #172554 0%, var(--bg) 52%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
-      padding: 2.2rem 1rem 3rem;
+      background-color: var(--bg-base);
+      /* Ganti 'bg.jpg' dengan nama file foto latar yang diunggah ke GitHub */
+      background-image:
+        linear-gradient(180deg, rgba(7, 11, 20, 0.78) 0%, rgba(7, 11, 20, 0.92) 55%, rgba(7, 11, 20, 0.97) 100%),
+        url("bg.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      padding: 1.75rem 1rem 3rem;
     }
 
-    .container {
-      max-width: 1120px;
+    .layout {
+      max-width: 1260px;
       margin: 0 auto;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 1.5rem;
+      align-items: start;
     }
 
-    .hero {
+    /* SIDEBAR PROFIL */
+    .sidebar {
+      position: sticky;
+      top: 1.5rem;
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.6rem 1.35rem;
       text-align: center;
-      margin-bottom: 2rem;
     }
 
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.14);
+    .avatar-wrap {
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--accent), var(--green));
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #0f172a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.35rem;
       color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 0.28rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.78rem;
+    }
+
+    .brand-pill {
+      display: inline-block;
+      font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.06em;
-      margin-bottom: 0.8rem;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.22rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.55rem;
     }
 
-    h1 {
-      font-size: clamp(2.1rem, 5vw, 3rem);
+    .sidebar h1 {
+      font-size: 1.45rem;
       font-weight: 800;
-      letter-spacing: -0.03em;
-      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.35rem;
     }
 
-    .subtitle {
+    .sidebar .bio {
+      font-size: 0.86rem;
       color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto 1.4rem;
-      font-size: 0.98rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .stat-box {
+      background: rgba(11, 18, 34, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.6rem 0.5rem;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .stat-box span {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .side-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    .side-nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.6rem 0.85rem;
+      border-radius: 10px;
+      background: rgba(11, 18, 34, 0.65);
+      border: 1px solid var(--border);
+      transition: 0.18s ease;
+    }
+
+    .side-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      justify-content: center;
+    }
+
+    .social-links a {
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #06253a;
+      background: var(--accent);
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      transition: 0.18s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    /* KONTEN UTAMA KANAN */
+    .content {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+    }
+
+    .panel-header {
+      margin-bottom: 1.1rem;
+    }
+
+    .panel-header h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+
+    .panel-header p {
+      font-size: 0.9rem;
+      color: var(--muted);
     }
 
     .controls {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.75rem;
+      gap: 0.7rem;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.5rem;
-      background: rgba(19, 28, 49, 0.75);
-      border: 1px solid var(--border);
-      padding: 0.9rem 1rem;
-      border-radius: 14px;
+      margin-bottom: 1.25rem;
     }
 
     .search-box {
-      flex: 1 1 240px;
+      flex: 1 1 220px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 0.62rem 0.9rem;
+      padding: 0.6rem 0.85rem;
       border-radius: 10px;
       border: 1px solid var(--border);
-      background: #0b1222;
+      background: rgba(9, 14, 26, 0.85);
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
     }
 
@@ -104,16 +248,16 @@
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      gap: 0.4rem;
     }
 
     .filter-btn {
-      background: #0b1222;
+      background: rgba(9, 14, 26, 0.85);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 0.48rem 0.8rem;
+      padding: 0.45rem 0.75rem;
       border-radius: 9px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.18s ease;
@@ -128,15 +272,15 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 1.15rem;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 1.3rem;
+      border-radius: 14px;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -151,26 +295,26 @@
 
     .cat {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--green);
-      background: rgba(34, 197, 94, 0.12);
-      padding: 0.18rem 0.55rem;
+      background: rgba(34, 197, 94, 0.14);
+      padding: 0.18rem 0.52rem;
       border-radius: 6px;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
     }
 
-    .card h2 {
-      font-size: 1.08rem;
-      margin-bottom: 0.35rem;
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 0.3rem;
     }
 
     .card p {
       color: var(--muted);
-      font-size: 0.86rem;
-      margin-bottom: 1.2rem;
+      font-size: 0.84rem;
+      margin-bottom: 1.1rem;
     }
 
     .btn {
@@ -180,8 +324,8 @@
       color: #06253a;
       font-weight: 700;
       text-decoration: none;
-      font-size: 0.88rem;
-      padding: 0.6rem 0.9rem;
+      font-size: 0.85rem;
+      padding: 0.56rem 0.85rem;
       border-radius: 9px;
       transition: background 0.18s ease, color 0.18s ease;
     }
@@ -194,176 +338,384 @@
     .empty {
       display: none;
       text-align: center;
-      padding: 2.5rem 1rem;
+      padding: 2rem 1rem;
       color: var(--muted);
+    }
+
+    /* GALERI AKTIVITAS */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .photo-thumb {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+    }
+
+    .photo-caption {
+      padding: 0.85rem;
+    }
+
+    .photo-caption small {
+      display: block;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .photo-caption h4 {
+      font-size: 0.92rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .photo-caption p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* MODAL PREVIEW FOTO */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 7, 18, 0.88);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 760px;
+      width: 100%;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .lightbox-inner img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      background: #020617;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.85rem 1rem;
+      gap: 1rem;
+    }
+
+    .lightbox-bar span {
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .close-btn {
+      background: var(--accent);
+      color: #06253a;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     footer {
       text-align: center;
-      margin-top: 3rem;
-      padding-top: 1.4rem;
-      border-top: 1px solid var(--border);
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      padding-top: 0.5rem;
+    }
+
+    @media (max-width: 860px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+      }
+      body {
+        background-attachment: scroll;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header class="hero">
-      <span class="badge">BYOH TM OFFICIAL PORTAL</span>
+  <div class="layout">
+    <!-- SIDEBAR PROFIL -->
+    <aside class="sidebar">
+      <div class="avatar-wrap">
+        <!-- Ganti 'profil.jpg' dengan nama file foto profil yang diunggah ke GitHub -->
+        <img class="avatar" src="profil.jpg" alt="Profil BYOH TM" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <div class="avatar" style="display:none;">BYOH</div>
+      </div>
+
+      <span class="brand-pill">OFFICIAL PORTAL</span>
       <h1>BYOH TM</h1>
-      <p class="subtitle">
-        Katalog aplikasi web berbasis Google Apps Script untuk administrasi, kinerja, keuangan, layanan publik, dan kasir usaha.
+      <p class="bio">
+        Kreativitas, Teknologi &amp; Inovasi Digital. Pengembangan aplikasi web, sistem administrasi, dan solusi usaha modern.
       </p>
-    </header>
 
-    <section class="controls" aria-label="Pencarian dan filter aplikasi">
-      <div class="search-box">
-        <input type="search" id="searchInput" placeholder="Cari nama aplikasi (misal: SPJ, Kasir, Surat, SOTK)..." />
+      <div class="stats">
+        <div class="stat-box">
+          <strong>14+</strong>
+          <span>Aplikasi Aktif</span>
+        </div>
+        <div class="stat-box">
+          <strong>2026</strong>
+          <span>BYOH TM Studio</span>
+        </div>
       </div>
-      <div class="filters" id="filterBar">
-        <button class="filter-btn active" data-cat="all">Semua (14)</button>
-        <button class="filter-btn" data-cat="Keuangan">Keuangan</button>
-        <button class="filter-btn" data-cat="Administrasi">Administrasi</button>
-        <button class="filter-btn" data-cat="Kinerja &amp; Layanan">Kinerja &amp; Layanan</button>
-        <button class="filter-btn" data-cat="Kasir">Kasir</button>
+
+      <nav class="side-nav" aria-label="Navigasi Portal">
+        <a href="#aplikasi">Menu Aplikasi Web</a>
+        <a href="#aktivitas">Galeri Foto Aktivitas</a>
+      </nav>
+
+      <div class="social-links">
+        <a href="https://byohtm.net">byohtm.net</a>
+        <!-- Ganti nomor WA atau link medsos sesuai kebutuhan -->
+        <a href="https://wa.me/6280000000000" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-    </section>
+    </aside>
 
-    <main class="grid" id="appGrid">
-      <article class="card" data-cat="Administrasi">
-        <div>
-          <span class="cat">Administrasi</span>
-          <h2>SOTK</h2>
-          <p>Struktur organisasi, tata kerja, dan data unit/pegawai.</p>
+    <!-- AREA KONTEN UTAMA -->
+    <div class="content">
+      <!-- BAGIAN 1: KATALOG APLIKASI -->
+      <section class="panel" id="aplikasi">
+        <div class="panel-header">
+          <h2>Menu Aplikasi BYOH TM</h2>
+          <p>Pilih aplikasi di bawah ini untuk membuka layanan secara langsung.</p>
         </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbxAGolFF8bV3BpL5PgstlWqRc6i4wAsIvX62v1tl9qWSqpmSHeptqCyZVTxK1T0SOESZA/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
 
-      <article class="card" data-cat="Administrasi">
-        <div>
-          <span class="cat">Administrasi</span>
-          <h2>E-AGENDA SURAT</h2>
-          <p>Pencatatan dan pengelolaan agenda surat masuk serta keluar.</p>
+        <div class="controls">
+          <div class="search-box">
+            <input type="search" id="searchInput" placeholder="Cari aplikasi (misal: SPJ, Kasir, Surat, SOTK)..." />
+          </div>
+          <div class="filters" id="filterBar">
+            <button class="filter-btn active" data-cat="all">Semua (14)</button>
+            <button class="filter-btn" data-cat="Keuangan">Keuangan</button>
+            <button class="filter-btn" data-cat="Administrasi">Administrasi</button>
+            <button class="filter-btn" data-cat="Kinerja &amp; Layanan">Kinerja &amp; Layanan</button>
+            <button class="filter-btn" data-cat="Kasir">Kasir</button>
+          </div>
         </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbzGk6D721JBEqt3y9peuLgXw6iNHPv33AkdtSCPqQhTlbmK6AiKfxEauAZsUGrg5kk/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
 
-      <article class="card" data-cat="Kinerja &amp; Layanan">
-        <div>
-          <span class="cat">Kinerja &amp; Layanan</span>
-          <h2>EVIDEN KINERJA HARIAN</h2>
-          <p>Dokumentasi dan pelaporan bukti dukung kinerja harian.</p>
+        <div class="grid" id="appGrid">
+          <article class="card" data-cat="Administrasi">
+            <div>
+              <span class="cat">Administrasi</span>
+              <h3>SOTK</h3>
+              <p>Struktur organisasi, tata kerja, dan data unit/pegawai.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbxAGolFF8bV3BpL5PgstlWqRc6i4wAsIvX62v1tl9qWSqpmSHeptqCyZVTxK1T0SOESZA/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Administrasi">
+            <div>
+              <span class="cat">Administrasi</span>
+              <h3>E-AGENDA SURAT</h3>
+              <p>Pencatatan dan pengelolaan agenda surat masuk serta keluar.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbzGk6D721JBEqt3y9peuLgXw6iNHPv33AkdtSCPqQhTlbmK6AiKfxEauAZsUGrg5kk/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Kinerja &amp; Layanan">
+            <div>
+              <span class="cat">Kinerja &amp; Layanan</span>
+              <h3>EVIDEN KINERJA HARIAN</h3>
+              <p>Dokumentasi dan pelaporan bukti dukung kinerja harian.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbwqFTm-dJtu9yxb5-MNZwgqE5QjvA0_i43yBSddJ5tMDoOqE9263Mf8vUDZvtm6Db16/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Kinerja &amp; Layanan">
+            <div>
+              <span class="cat">Kinerja &amp; Layanan</span>
+              <h3>UPLOAD KEGIATAN TL</h3>
+              <p>Unggah dan rekap bukti tindak lanjut kegiatan.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbxqn5h-sJvxlwjMpXaqLrj-BS1sOexxGIDwkkmpcd8tXUk2s3suu_tFDOipmqY3Y18daw/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Administrasi">
+            <div>
+              <span class="cat">Administrasi</span>
+              <h3>SURAT TUGAS LAPANGAN</h3>
+              <p>Pembuatan dan pengelolaan surat tugas kegiatan lapangan.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbxpokuO6-XkCajK8jJzheorOs8WSgMrDd-n65RL-S-Wn6tvae9G8NLBk3PCln87MjQN/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Administrasi">
+            <div>
+              <span class="cat">Administrasi</span>
+              <h3>SURAT TUGAS DINAS</h3>
+              <p>Pengelolaan administrasi surat tugas dinas pegawai.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbxtU22S78_LwGG_ViYOu7ykwaNrHB7r43QPDaFWytEmgw4HpvgRoU4o_d9lzKT8AGGb1g/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Keuangan">
+            <div>
+              <span class="cat">Keuangan</span>
+              <h3>MASTER PERJALANAN DINAS</h3>
+              <p>Rekap dan pengelolaan data perjalanan dinas terpusat.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbxlQSvAd7SGvEfjeOBlu1X0BJEO6P-CDzX9b7r-8E1ycqtVndUHd6W_Jh6L-t5kcTpWCg/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Kinerja &amp; Layanan">
+            <div>
+              <span class="cat">Kinerja &amp; Layanan</span>
+              <h3>TV INFORMASI</h3>
+              <p>Tampilan papan informasi layanan dan jadwal kegiatan.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycby3HZzdruFPh2suBliDx_W9s2J4f1VhY0rjhdsB5pVuzz9P6bpD1aTUkikAZcvtMDwc/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Kasir">
+            <div>
+              <span class="cat">Kasir</span>
+              <h3>MASTER KASIR</h3>
+              <p>Pencatatan transaksi kasir dan rekap arus kas.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbzmUAMXq76TlmqDvtkKxpYA7npcteP3aOHNtet04bx5kyEkZEzRcHeNLTGDI938b5HHCw/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Keuangan">
+            <div>
+              <span class="cat">Keuangan</span>
+              <h3>MASTER SPJ FUNGSONAL</h3>
+              <p>Pengelolaan pertanggungjawaban (SPJ) fungsional.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbzPncrHkIQNs7DAWT5rlCAY-2IOzKq75SetqZJV_Fgu6YnifsodavtP-6XVziuXNuDN/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Keuangan">
+            <div>
+              <span class="cat">Keuangan</span>
+              <h3>MASTER SPJ BARANG JASA</h3>
+              <p>Penyusunan dan rekap SPJ belanja barang dan jasa.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbwE-trjsoHjxKvOTofrjFmVJL-bilgubqPRYRoEcTFP3WdsG9fmfXz8-MUskA6yQ3-GFg/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Keuangan">
+            <div>
+              <span class="cat">Keuangan</span>
+              <h3>MASTER SPP SPM</h3>
+              <p>Pengelolaan data dan rekap dokumen SPP serta SPM.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbxKCudf8YiopRuMBk7HfCDUysQiBPgVb9YpTdgGP5lrowRpzTXXNZII86VzSxLDf78LVA/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Kasir">
+            <div>
+              <span class="cat">Kasir</span>
+              <h3>MASTER KASIR TOKO</h3>
+              <p>Pencatatan penjualan dan transaksi harian toko.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbyXLjM2Ktv11SsSBvQBM-QHVLMhcew_pxu-HQdijegyo8OITBIaJwKsHnr5hbUD09pn/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
+
+          <article class="card" data-cat="Administrasi">
+            <div>
+              <span class="cat">Administrasi</span>
+              <h3>MASTER UNDANGAN</h3>
+              <p>Pembuatan dan rekap data administrasi undangan.</p>
+            </div>
+            <a class="btn" href="https://script.google.com/macros/s/AKfycbz2XDFtqbMZhZx7gnXjkL9jR_LRXWCV4YPAvclnHWzaOed7yA53_rIPHmjHDz92YYr_Rg/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
+          </article>
         </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbwqFTm-dJtu9yxb5-MNZwgqE5QjvA0_i43yBSddJ5tMDoOqE9263Mf8vUDZvtm6Db16/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
 
-      <article class="card" data-cat="Kinerja &amp; Layanan">
-        <div>
-          <span class="cat">Kinerja &amp; Layanan</span>
-          <h2>UPLOAD KEGIATAN TL</h2>
-          <p>Unggah dan rekap bukti tindak lanjut kegiatan.</p>
+        <div class="empty" id="emptyState">Tidak ada aplikasi yang cocok dengan pencarian atau filter tersebut.</div>
+      </section>
+
+      <!-- BAGIAN 2: GALERI FOTO AKTIVITAS -->
+      <section class="panel" id="aktivitas">
+        <div class="panel-header">
+          <h2>Galeri Foto Aktivitas</h2>
+          <p>Dokumentasi kegiatan, pengembangan aplikasi, dan aktivitas BYOH TM. Klik foto untuk memperbesar.</p>
         </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbxqn5h-sJvxlwjMpXaqLrj-BS1sOexxGIDwkkmpcd8tXUk2s3suu_tFDOipmqY3Y18daw/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
 
-      <article class="card" data-cat="Administrasi">
-        <div>
-          <span class="cat">Administrasi</span>
-          <h2>SURAT TUGAS LAPANGAN</h2>
-          <p>Pembuatan dan pengelolaan surat tugas kegiatan lapangan.</p>
+        <div class="gallery-grid">
+          <!-- Foto Aktivitas 1 -->
+          <div class="photo-card" onclick="openLightbox('aktivitas1.jpg', 'Pengembangan Sistem Digital & Web App')">
+            <img class="photo-thumb" src="aktivitas1.jpg" alt="Aktivitas 1" />
+            <div class="photo-caption">
+              <small>DIGITAL PROJECT</small>
+              <h4>Pengembangan Sistem Digital</h4>
+              <p>Perancangan aplikasi administrasi dan otomatisasi berbasis web.</p>
+            </div>
+          </div>
+
+          <!-- Foto Aktivitas 2 -->
+          <div class="photo-card" onclick="openLightbox('aktivitas2.jpg', 'Implementasi & Pendampingan Pengguna')">
+            <img class="photo-thumb" src="aktivitas2.jpg" alt="Aktivitas 2" />
+            <div class="photo-caption">
+              <small>IMPLEMENTASI</small>
+              <h4>Pendampingan Pengguna</h4>
+              <p>Uji coba dan penerapan sistem kerja digital di lapangan.</p>
+            </div>
+          </div>
+
+          <!-- Foto Aktivitas 3 -->
+          <div class="photo-card" onclick="openLightbox('aktivitas3.jpg', 'Kreativitas Media & Konten BYOH TM')">
+            <img class="photo-thumb" src="aktivitas3.jpg" alt="Aktivitas 3" />
+            <div class="photo-caption">
+              <small>KREATIF</small>
+              <h4>Produksi Media BYOH TM</h4>
+              <p>Pembuatan materi promosi, video, dan identitas brand.</p>
+            </div>
+          </div>
         </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbxpokuO6-XkCajK8jJzheorOs8WSgMrDd-n65RL-S-Wn6tvae9G8NLBk3PCln87MjQN/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
+      </section>
 
-      <article class="card" data-cat="Administrasi">
-        <div>
-          <span class="cat">Administrasi</span>
-          <h2>SURAT TUGAS DINAS</h2>
-          <p>Pengelolaan administrasi surat tugas dinas pegawai.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbxtU22S78_LwGG_ViYOu7ykwaNrHB7r43QPDaFWytEmgw4HpvgRoU4o_d9lzKT8AGGb1g/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
+      <footer>
+        <p>&copy; 2026 BYOH TM. Kreativitas, Teknologi &amp; Kemandirian Digital.</p>
+      </footer>
+    </div>
+  </div>
 
-      <article class="card" data-cat="Keuangan">
-        <div>
-          <span class="cat">Keuangan</span>
-          <h2>MASTER PERJALANAN DINAS</h2>
-          <p>Rekap dan pengelolaan data perjalanan dinas terpusat.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbxlQSvAd7SGvEfjeOBlu1X0BJEO6P-CDzX9b7r-8E1ycqtVndUHd6W_Jh6L-t5kcTpWCg/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
-
-      <article class="card" data-cat="Kinerja &amp; Layanan">
-        <div>
-          <span class="cat">Kinerja &amp; Layanan</span>
-          <h2>TV INFORMASI</h2>
-          <p>Tampilan papan informasi layanan dan jadwal kegiatan.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycby3HZzdruFPh2suBliDx_W9s2J4f1VhY0rjhdsB5pVuzz9P6bpD1aTUkikAZcvtMDwc/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
-
-      <article class="card" data-cat="Kasir">
-        <div>
-          <span class="cat">Kasir</span>
-          <h2>MASTER KASIR</h2>
-          <p>Pencatatan transaksi kasir dan rekap arus kas.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbzmUAMXq76TlmqDvtkKxpYA7npcteP3aOHNtet04bx5kyEkZEzRcHeNLTGDI938b5HHCw/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
-
-      <article class="card" data-cat="Keuangan">
-        <div>
-          <span class="cat">Keuangan</span>
-          <h2>MASTER SPJ FUNGSONAL</h2>
-          <p>Pengelolaan pertanggungjawaban (SPJ) fungsional.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbzPncrHkIQNs7DAWT5rlCAY-2IOzKq75SetqZJV_Fgu6YnifsodavtP-6XVziuXNuDN/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
-
-      <article class="card" data-cat="Keuangan">
-        <div>
-          <span class="cat">Keuangan</span>
-          <h2>MASTER SPJ BARANG JASA</h2>
-          <p>Penyusunan dan rekap SPJ belanja barang dan jasa.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbwE-trjsoHjxKvOTofrjFmVJL-bilgubqPRYRoEcTFP3WdsG9fmfXz8-MUskA6yQ3-GFg/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
-
-      <article class="card" data-cat="Keuangan">
-        <div>
-          <span class="cat">Keuangan</span>
-          <h2>MASTER SPP SPM</h2>
-          <p>Pengelolaan data dan rekap dokumen SPP serta SPM.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbxKCudf8YiopRuMBk7HfCDUysQiBPgVb9YpTdgGP5lrowRpzTXXNZII86VzSxLDf78LVA/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
-
-      <article class="card" data-cat="Kasir">
-        <div>
-          <span class="cat">Kasir</span>
-          <h2>MASTER KASIR TOKO</h2>
-          <p>Pencatatan penjualan dan transaksi harian toko.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbyXLjM2Ktv11SsSBvQBM-QHVLMhcew_pxu-HQdijegyo8OITBIaJwKsHnr5hbUD09pn/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
-
-      <article class="card" data-cat="Administrasi">
-        <div>
-          <span class="cat">Administrasi</span>
-          <h2>MASTER UNDANGAN</h2>
-          <p>Pembuatan dan rekap data administrasi undangan.</p>
-        </div>
-        <a class="btn" href="https://script.google.com/macros/s/AKfycbz2XDFtqbMZhZx7gnXjkL9jR_LRXWCV4YPAvclnHWzaOed7yA53_rIPHmjHDz92YYr_Rg/exec" target="_blank" rel="noopener">Buka Aplikasi →</a>
-      </article>
-    </main>
-
-    <div class="empty" id="emptyState">Tidak ada aplikasi yang cocok dengan pencarian atau filter tersebut.</div>
-
-    <footer>
-      <p>&copy; 2026 BYOH TM. Kreativitas, Teknologi &amp; Kemandirian Digital.</p>
-    </footer>
+  <!-- MODAL PERBESAR FOTO -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="Preview Aktivitas" />
+      <div class="lightbox-bar">
+        <span id="lightboxText"></span>
+        <button class="close-btn" type="button" onclick="document.getElementById('lightbox').classList.remove('open')">Tutup</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -371,7 +723,6 @@
     const filterButtons = document.querySelectorAll(".filter-btn");
     const cards = Array.from(document.querySelectorAll("#appGrid .card"));
     const emptyState = document.getElementById("emptyState");
-
     let activeCat = "all";
 
     function applyFilter() {
@@ -380,7 +731,7 @@
 
       cards.forEach((card) => {
         const cat = card.getAttribute("data-cat");
-        const title = card.querySelector("h2").textContent.toLowerCase();
+        const title = card.querySelector("h3").textContent.toLowerCase();
         const desc = card.querySelector("p").textContent.toLowerCase();
         const matchCat = activeCat === "all" || cat === activeCat;
         const matchText = !q || title.includes(q) || desc.includes(q);
@@ -406,6 +757,18 @@
         applyFilter();
       });
     });
+
+    function openLightbox(src, caption) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxText").textContent = caption;
+      document.getElementById("lightbox").classList.add("open");
+    }
+
+    function closeLightbox(e) {
+      if (e.target.id === "lightbox") {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    }
   </script>
 </body>
 </html>
